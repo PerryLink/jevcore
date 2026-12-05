@@ -9,6 +9,8 @@
 
 # jevcore
 
+Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+
 [![dshfind](https://dshfind.com/api/badge/PerryLink/jevcore?metric=downloads)](https://dshfind.com/plugins/PerryLink/jevcore?ref=badge)
 [![npm](https://img.shields.io/npm/v/jevcore)](https://www.npmjs.com/package/jevcore)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
