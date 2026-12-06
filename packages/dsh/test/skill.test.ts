@@ -102,8 +102,10 @@ describe('the registration the registry receives', () => {
       'content',
       'description',
       'name',
+      'source',
       'whenToUse',
     ])
+    expect(skillRegistration().source).toBe('jevcore-dsh')
   })
 
   it('names the skill in the form the registry matches and the model routes by', () => {

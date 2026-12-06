@@ -125,6 +125,7 @@ export const skillRegistration = (moduleUrl?: string) => {
   return {
     name: skill.frontMatter.name,
     description: skill.frontMatter.description,
+    source: 'jevcore-dsh',
     whenToUse:
       'A decision turns on a small, fixed set of outcomes, or you need a calibrated probability ' +
       'rather than prose.',
