@@ -581,3 +581,8 @@ pnpm test           # tests only
 
 TypeSafe、Jev 和 System One 是 TypeSafe AI 的商标。本项目是一个独立的
 集成，与 TypeSafe AI 无隶属关系，也未获其背书。
+
+## 兼容性
+
+- DeepSeek Harness：`dsh-v0.3.0-rc.1`（2026-12-13 验证）
+- Node 与运行时要求：见 `package.json#engines`；宿主契约见 `docs/compatibility.md`

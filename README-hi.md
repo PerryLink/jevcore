@@ -573,3 +573,8 @@ pnpm test           # tests only
 
 TypeSafe, Jev, और System One, TypeSafe AI के trademarks हैं। यह project एक स्वतंत्र
 integration है और TypeSafe AI से affiliated नहीं है और न ही उसके द्वारा endorsed है।
+
+## संगतता
+
+- DeepSeek Harness: `dsh-v0.3.0-rc.1` (2026-12-13 को सत्यापित)
+- Node और रनटाइम आवश्यकताएँ: `package.json#engines` देखें; होस्ट अनुबंध `docs/compatibility.md` में

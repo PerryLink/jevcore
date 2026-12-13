@@ -598,3 +598,8 @@ Este proyecto forma parte de la familia de plugins de DeepSeek Harness de [Perry
 
 TypeSafe, Jev y System One son marcas registradas de TypeSafe AI. Este proyecto es una integración
 independiente y no está afiliado a TypeSafe AI ni cuenta con su respaldo.
+
+## Compatibilidad
+
+- DeepSeek Harness: `dsh-v0.3.0-rc.1` (verificado el 2026-12-13)
+- Requisitos de Node y runtime: ver `package.json#engines`; contrato del host en `docs/compatibility.md`
