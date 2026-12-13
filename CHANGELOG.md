@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+## [0.4.9] - 2026-12-13
+
+### Fixed
+
+- DSH 0.2.x compatibility, provider half of
+  [#2](https://github.com/PerryLink/jevcore/issues/2): the bundled
+  `skillRegistration()` now declares `provider: 'jevcore-dsh'` beside
+  `source: 'jevcore-dsh'`. The loaded-skill contract in
+  `@deepseek-ai/dsh-skill@0.2.2-rc.5` validates both fields as strings, and an
+  omitted `provider` is replaced by the registry's generic `runtime` label, so
+  the skill would not be attributed to this plugin. No change to the skill body
+  or the three tools.
+
 ## [0.4.8] - 2026-12-13
 
 ### Fixed

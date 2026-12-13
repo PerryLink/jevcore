@@ -88,8 +88,9 @@ describe('the bundled skill', () => {
  *
  * The sources these assertions come from, so a reader can re-check them instead of
  * trusting a comment: DeepSeek Harness `packages/skill/skill/src/index.ts` (the
- * registration contract, the name pattern, and `validateRuntimeSkill`, which
- * checks name, description and invocation only) and
+ * registration contract, the name pattern, `validateRuntimeSkill`, which checks
+ * name, description and invocation only, and `validateDefinition`, which checks
+ * every loaded definition and requires `source` and `provider` to be strings) and
  * `packages/skill/tool-skill/README.md` with its `tests/tool-skill.spec.ts` (the
  * model-facing catalog renders name and a capped description, and never
  * `whenToUse`).
@@ -102,10 +103,26 @@ describe('the registration the registry receives', () => {
       'content',
       'description',
       'name',
+      'provider',
       'source',
       'whenToUse',
     ])
     expect(skillRegistration().source).toBe('jevcore-dsh')
+    expect(skillRegistration().provider).toBe('jevcore-dsh')
+  })
+
+  it('passes the loaded-skill validation DSH 0.2.x applies to every loaded skill', () => {
+    // Mirror of the validation DSH 0.2.x runs through
+    // `@deepseek-ai/dsh-skill@0.2.2-rc.5` `validateDefinition` when the
+    // registration is loaded: `source` and `provider` must be strings. Both are
+    // also asserted to be non-empty and to name this plugin, because an omitted
+    // `provider` is silently replaced by the registry's own `runtime` label.
+    const registration = skillRegistration()
+    expect(typeof registration.source).toBe('string')
+    expect(typeof registration.provider).toBe('string')
+    expect(registration.source.length).toBeGreaterThan(0)
+    expect(registration.provider.length).toBeGreaterThan(0)
+    expect(registration.provider).not.toBe('runtime')
   })
 
   it('names the skill in the form the registry matches and the model routes by', () => {

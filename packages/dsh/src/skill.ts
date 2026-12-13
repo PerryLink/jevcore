@@ -125,7 +125,19 @@ export const skillRegistration = (moduleUrl?: string) => {
   return {
     name: skill.frontMatter.name,
     description: skill.frontMatter.description,
+    // Both identity fields are declared rather than left to the registry.
+    //
+    // DSH 0.2.x validates the definition it loads, and both fields must be
+    // strings: `@deepseek-ai/dsh-skill@0.2.2-rc.5`, `validateDefinition`, throws
+    // `loaded skill "<name>" source must be a string` and
+    // `loaded skill "<name>" provider must be a string`. `source` is the origin
+    // bucket ("bundled", "runtime", ...) and is required by the registration
+    // type; `provider` is the owner of the body, and while the registry defaults
+    // an omitted one to its own `runtime` label, that replaces this plugin's
+    // identity in the catalog. Naming it here keeps the loaded skill attributable
+    // to `jevcore-dsh` on every host line that admits 0.2.x.
     source: 'jevcore-dsh',
+    provider: 'jevcore-dsh',
     whenToUse:
       'A decision turns on a small, fixed set of outcomes, or you need a calibrated probability ' +
       'rather than prose.',
