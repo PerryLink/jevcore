@@ -459,6 +459,8 @@ No test requires a credential or a network connection, and CI enforces that by r
 
 ![jevcore test suite: a real pnpm test run — core 610, CLI 95, DSH 122 and MCP 58 tests pass across four packages](docs/assets/jevcore-demo.gif)
 
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
+
 *Animated: the real `pnpm test` run in this checkout on 2026-11-21 — four packages, 885 tests, no network and no credential.*
 
 ## PerryLink DSH Plugin Family

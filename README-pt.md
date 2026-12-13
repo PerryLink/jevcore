@@ -467,9 +467,9 @@ pnpm test           # tests only
 Nenhum teste exige uma credencial ou uma conexão de rede, e a CI reforça isso executando com
 `TYPESAFE_API_KEY` limpa.
 
-![suíte de testes do jevcore: uma execução real de pnpm test — 610 no core, 95 na CLI, 122 no DSH e 58 no MCP, todos aprovados em quatro pacotes](docs/assets/jevcore-demo.gif)
+![suíte de testes do jevcore: uma mockup ilustrativo (saída real renderizada) de pnpm test — 610 no core, 95 na CLI, 122 no DSH e 58 no MCP, todos aprovados em quatro pacotes](docs/assets/jevcore-demo.gif)
 
-*Animado: a execução real de `pnpm test` neste checkout em 2026-11-21 — quatro pacotes, 885 testes, sem rede e sem credencial.*
+*Animado: a mockup ilustrativo (saída real renderizada) de `pnpm test` neste checkout em 2026-11-21 — quatro pacotes, 885 testes, sem rede e sem credencial.*
 
 ## PerryLink DSH Plugin Family
 

@@ -452,9 +452,9 @@ pnpm test           # tests only
 कोई test credential या network connection नहीं माँगता, और CI इसे `TYPESAFE_API_KEY` clear करके
 चलाकर लागू करता है।
 
-![jevcore टेस्ट सूट: pnpm test का असली रन — चार packages में core 610, CLI 95, DSH 122 और MCP 58 टेस्ट पास](docs/assets/jevcore-demo.gif)
+![jevcore टेस्ट सूट: pnpm test का इलस्ट्रेटिव मॉकअप — चार packages में core 610, CLI 95, DSH 122 और MCP 58 टेस्ट पास](docs/assets/jevcore-demo.gif)
 
-*एनिमेटेड: 2026-11-21 को इस चेकआउट में `pnpm test` का असली रन — चार packages, 885 टेस्ट, नेटवर्क नहीं और कोई credential नहीं।*
+*एनिमेटेड: 2026-11-21 को इस चेकआउट में `pnpm test` का इलस्ट्रेटिव मॉकअप — चार packages, 885 टेस्ट, नेटवर्क नहीं और कोई credential नहीं।*
 
 ## PerryLink DSH Plugin Family
 

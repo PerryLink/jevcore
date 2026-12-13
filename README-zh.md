@@ -460,6 +460,8 @@ pnpm test           # tests only
 
 ![jevcore 测试套件：真实运行 pnpm test——四个包分别通过 core 610、CLI 95、DSH 122、MCP 58 个用例](docs/assets/jevcore-demo.gif)
 
+*示意渲染（Illustrative mockup）：由真实命令输出渲染的示意帧，不是真实截图。*
+
 *动图是 2026-11-21 在本检出中真实运行的 `pnpm test`：四个包、885 个用例，不联网、不需要凭据。*
 
 ## PerryLink DSH Plugin Family
