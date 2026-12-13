@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.4.11] - 2026-12-13
+
+### Changed
+
+- Docs: add a **real DSH Web UI screenshot** of the installed plugin — the Plugins → Installed detail page of `jevcore-dsh` 0.4.3, installed from a locally packed tarball into an isolated `DSH_HOME` and served with `dsh web`, showing the name, the v0.4.3 badge, the package id and the `1 total · 1 running` component status. All five root READMEs link `docs/assets/jevcore-plugins-card-2026-12-13.png`; the existing test-run image keeps its illustrative-mockup label. `capture.json` and `screenshots.json` record the real capture (command, selectors, assertions, SHA-256). No code/API change; the four package versions are unchanged.
+
 ## [0.4.10] - 2026-12-13
 
 ### Fixed

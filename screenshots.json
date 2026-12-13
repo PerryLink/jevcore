@@ -1,0 +1,35 @@
+[
+  {
+    "path": "docs/assets/jevcore-plugins-card-2026-12-13.png",
+    "kind": "plugins-card",
+    "real": true,
+    "illustrative": false,
+    "alt": "jevcore real DSH Web UI screenshot: the Plugins -> Installed plugin detail page showing the name jevcore-dsh, the v0.4.3 badge and the component status 1 total · 1 running",
+    "caption": "Real DSH Web UI screenshot (not a render): the Plugins -> Installed plugin detail page after installing jevcore-dsh into an isolated DSH_HOME and serving it with dsh web; the header shows the name jevcore-dsh, the v0.4.3 badge and the package id, the enable toggle is on, and the Components section reports 1 total · 1 running with its first component row visible.",
+    "captured_at": "2026-12-13T23:12:26+08:00",
+    "command": "dsh plugin --profile web add <repo>; dsh web --no-open; playwright click Plugins -> Installed card -> detail page",
+    "selector": "button.CHBlSW_panelRow[hasText=\"Plugins\"] -> [data-plugin-package=\"jevcore-dsh\"] -> detail page scroll container (scrolled 70px) ; [class*=\"sectionHead\"] [class*=\"sectionCount\"]",
+    "dsh_version": "0.3.0-rc.1",
+    "dsh_build": "0.3.0-rc.1-bb6cdc3-dirty",
+    "browser": "Chromium (Playwright 1.61.1) headless, --no-sandbox",
+    "viewport": "1440x900",
+    "display_name": "jevcore-dsh",
+    "version_displayed": "v0.4.3",
+    "components": "1 total · 1 running",
+    "assertions": {
+      "installed_card_present": true,
+      "detail_page_opened": true,
+      "name_matches_card": true,
+      "version_badge": "v0.4.3",
+      "components": "1 total · 1 running",
+      "components_total": 1,
+      "components_running": 1,
+      "components_all_running": true,
+      "png_1440x900": true,
+      "png_bytes_le_400k": true,
+      "page_errors": []
+    },
+    "image_sha256": "7e53ad429e288eae5a5f900263a7507b928e226650f35c9c4c464e91d088e253",
+    "image_bytes": 97600
+  }
+]

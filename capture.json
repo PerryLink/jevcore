@@ -1,0 +1,52 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "jevcore",
+  "kind": "real-dsh-web-ui",
+  "real": true,
+  "captured_at": "2026-12-13T23:12:26+08:00",
+  "host": {
+    "dsh_version": "0.3.0-rc.1",
+    "dsh_build": "0.3.0-rc.1-bb6cdc3-dirty",
+    "browser": "Chromium (Playwright 1.61.1) headless, --no-sandbox",
+    "viewport": "1440x900",
+    "device_scale_factor": 1
+  },
+  "install": {
+    "command": "cd /mnt/d/Projects/dsh/plugins/jevcore/packages/dsh && pnpm pack --pack-destination <scratch dir>  # rewrites workspace:* -> jevcore@0.4.2\nDSH_HOME=<isolated mktemp dir> node --import tsx/esm apps/cli/src/bin.ts plugin --profile web add --registry=https://registry.npmjs.org file:<scratch dir>/jevcore-dsh-0.4.3.tgz",
+    "flavor": "local tarball packed from packages/dsh (workspace root is private and has no dsh.bundle; packages/dsh declares jevcore: workspace:*, so it was packed with that one dependency rewritten to the published jevcore@0.4.2 and resolved from the official registry)",
+    "profile": "web",
+    "isolation": "fresh isolated DSH_HOME per run; the root ~/.dsh is never written; the token is read from the server log and never echoed"
+  },
+  "serve": {
+    "command": "DSH_HOME=<same isolated dir> node --import tsx/esm apps/cli/src/bin.ts web --no-open --port 3532  # DSH checkout /home/yy/deepseek-harness @ bb6cdc3 (0.3.0-rc.1)"
+  },
+  "capture": {
+    "url": "http://127.0.0.1:3532/?token=<redacted>",
+    "selector_path": [
+      "button.CHBlSW_panelRow (text \"Plugins\")",
+      "[data-plugin-package=\"jevcore-dsh\"]",
+      "detail page scroll container (overflow-y: auto, width > 600) scrolled to 70px ; [class*=\"sectionHead\"] [class*=\"sectionCount\"]"
+    ],
+    "screenshot": "docs/assets/jevcore-plugins-card-2026-12-13.png",
+    "screenshot_sha256": "7e53ad429e288eae5a5f900263a7507b928e226650f35c9c4c464e91d088e253"
+  },
+  "assertions": {
+    "installed_card_present": true,
+    "detail_page_opened": true,
+    "name_matches_card": true,
+    "version_badge": "v0.4.3",
+    "components": "1 total · 1 running",
+    "components_total": 1,
+    "components_running": 1,
+    "components_all_running": true,
+    "png_1440x900": true,
+    "png_bytes_le_400k": true,
+    "page_errors": []
+  },
+  "installed_card_text": "jevcore-dsh\nTypeSafe Jev as a first-class Cordis service and three model-visible tools for DeepSeek Harness — offline by default, egress disclosed, never default-on.",
+  "current_version_text": "Current version | 0.4.3",
+  "detail_components_heading_y": 818,
+  "screenshots": [
+    "docs/assets/jevcore-plugins-card-2026-12-13.png"
+  ]
+}

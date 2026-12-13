@@ -456,6 +456,12 @@ pnpm test           # tests only
 
 *एनिमेटेड: 2026-11-21 को इस चेकआउट में `pnpm test` का इलस्ट्रेटिव मॉकअप — चार packages, 885 टेस्ट, नेटवर्क नहीं और कोई credential नहीं।*
 
+**DSH वेब UI का वास्तविक स्क्रीनशॉट** (2026-12-13, DSH 0.3.0-rc.1): jevcore-dsh को अलग `DSH_HOME` में `dsh plugin --profile web add` से इंस्टॉल करके `dsh web` से चलाने के बाद का Plugins → Installed प्लगइन विवरण पृष्ठ — नाम jevcore-dsh, संस्करण बैज v0.4.3, पैकेज id jevcore-dsh, विवरण, सक्रिय करने का टॉगल और कंपोनेंट स्थिति `1 total · 1 running`।
+
+![jevcore-dsh का वास्तविक DSH वेब UI स्क्रीनशॉट: Plugins → Installed प्लगइन विवरण पृष्ठ, जिसमें नाम jevcore-dsh, संस्करण बैज v0.4.3 और कंपोनेंट स्थिति 1 total · 1 running दिखती है](docs/assets/jevcore-plugins-card-2026-12-13.png)
+
+*यह चित्र DSH वेब UI का वास्तविक स्क्रीनशॉट है, रेंडर नहीं; ऊपर के पुराने चित्र अभी भी इलस्ट्रेटिव मॉकअप हैं।*
+
 ## PerryLink DSH Plugin Family
 
 यह प्रोजेक्ट [PerryLink](https://github.com/PerryLink) के DeepSeek Harness प्लगइन परिवार का हिस्सा है। पूरी सूची नीचे संक्षिप्त रखी गई है ताकि हर README की पहली स्क्रीन छोटी रहे; हर पंक्ति और उसकी स्थिति देखने के लिए इसे खोलें।

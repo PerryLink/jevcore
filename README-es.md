@@ -481,6 +481,12 @@ Ninguna prueba requiere una credencial ni una conexión de red, y la CI lo impon
 
 *Animado: la mockup ilustrativo (salida real renderizada) de `pnpm test` en este checkout el 2026-11-21 — cuatro paquetes, 885 pruebas, sin red y sin credencial.*
 
+**Captura real de la interfaz web de DSH** (2026-12-13, DSH 0.3.0-rc.1): la página de detalle del plugin en Plugins → Installed tras instalar jevcore-dsh en un `DSH_HOME` aislado con `dsh plugin --profile web add` y servirlo con `dsh web` — el nombre jevcore-dsh, la insignia v0.4.3, el id de paquete jevcore-dsh, la descripción, el interruptor de activación y el estado de los componentes `1 total · 1 running`.
+
+![jevcore-dsh captura real de la interfaz web de DSH: la página de detalle del plugin en Plugins → Installed con el nombre jevcore-dsh, la insignia v0.4.3 y el estado de los componentes 1 total · 1 running](docs/assets/jevcore-plugins-card-2026-12-13.png)
+
+*Esta imagen es una captura real de la interfaz web de DSH, no un render; las imágenes anteriores siguen siendo mockups ilustrativos.*
+
 ## PerryLink DSH Plugin Family
 
 Este proyecto forma parte de la familia de plugins de DeepSeek Harness de [PerryLink](https://github.com/PerryLink). El registro permanece plegado abajo para que cada README conserve una primera pantalla corta; expándelo para ver cada fila y su estado.

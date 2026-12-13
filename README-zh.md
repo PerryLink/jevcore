@@ -464,6 +464,12 @@ pnpm test           # tests only
 
 *动图是 2026-11-21 在本检出中真实运行的 `pnpm test`：四个包、885 个用例，不联网、不需要凭据。*
 
+**真实 DSH Web UI 截图**（2026-12-13，DSH 0.3.0-rc.1）：在隔离的 `DSH_HOME` 中用 `dsh plugin --profile web add` 安装 jevcore-dsh、再以 `dsh web` 启动后拍下的 Plugins → Installed 插件详情页 —— 名称 jevcore-dsh、版本徽章 v0.4.3、包 id jevcore-dsh、描述、启用开关，以及真实的组件状态 `1 total · 1 running`。
+
+![jevcore-dsh 的真实 DSH Web UI 截图：Plugins → Installed 插件详情页，显示名称 jevcore-dsh、版本徽章 v0.4.3 与组件状态 1 total · 1 running](docs/assets/jevcore-plugins-card-2026-12-13.png)
+
+*本图是真实 DSH Web UI 截图，不是渲染图；上方旧图仍标注为 Illustrative mockup 示意渲染。*
+
 ## PerryLink DSH Plugin Family
 
 本项目是 [PerryLink](https://github.com/PerryLink) 维护的 DeepSeek Harness 插件家族成员。完整名单默认折叠，避免每个 README 的首屏被长表淹没；点击展开可查看每一行及其状态。
