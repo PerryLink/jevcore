@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.4.8] - 2026-12-13
+
+### Fixed
+
+- Docs: removed a duplicated compatibility section and a reference to a non-existent `docs/compatibility.md` (five-language parity).
+
 ## [0.4.7] - 2026-12-13
 
 ### Changed

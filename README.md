@@ -586,4 +586,4 @@ integration and is not affiliated with or endorsed by TypeSafe AI.
 ## 兼容性
 
 - DeepSeek Harness：`dsh-v0.3.0-rc.1`（2026-12-13 验证）
-- Node 与运行时要求：见 `package.json#engines`；宿主契约见 `docs/compatibility.md`
+- Node 与运行时要求：见 `package.json#engines`
