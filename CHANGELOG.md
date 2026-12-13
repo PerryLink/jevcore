@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.4.10] - 2026-12-13
+
+### Fixed
+
+- `packages/dsh` now accepts DeepSeek Harness `0.3.0-0 <0.4.0-0`: the previous range excluded `0.3.0-rc.1` (`<0.3.0-0` excludes the prerelease), which made `dsh plugin add` reject the bundle on the current host. No runtime behavior change.
+
 ## [0.4.9] - 2026-12-13
 
 ### Fixed
