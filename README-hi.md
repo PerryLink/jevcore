@@ -9,7 +9,7 @@
 
 # jevcore
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-13).
 
 [![dshfind](https://dshfind.com/api/badge/PerryLink/jevcore?metric=downloads)](https://dshfind.com/plugins/PerryLink/jevcore?ref=badge)
 [![npm](https://img.shields.io/npm/v/jevcore)](https://www.npmjs.com/package/jevcore)
@@ -49,12 +49,13 @@ calibrated probabilities लौटाता है। यह prose नहीं 
 | [`jevcore`](packages/core) | निर्णय। DeepSeek Harness या Cordis से कुछ भी import नहीं करता। | आप Jev को किसी सादे script, किसी service, या अपने ही harness में चाहते हैं |
 | [`jevcore-dsh`](packages/dsh) | DSH plugin: एक service, तीन tools, दो opt-in gates | आप DeepSeek Harness चला रहे हैं |
 | [`jevcore-mcp`](packages/mcp) | MCP पर वही तीन tools, एक stdio binary के साथ | आपका host MCP बोलता है पर DSH नहीं है |
+| [`jevcore-cli`](packages/cli) | `jev` command line: shell, script या CI job से वही decisions | आप Jev को terminal से चाहते हैं |
 
 Adapters जान-बूझकर पतले हैं। `packages/dsh` में चार files हैं: यह tool schemas declare करता है और
 hook payloads का अनुवाद करता है। निर्णय जैसा कुछ भी — primitives, providers, egress contract,
 policy, gates — core में रहता है, ताकि कोई नया adapter उन guarantees से हट न सके जो बाकी देते हैं।
-इन तीनों में एक runtime आवश्यकता अलग है: `jevcore-dsh` harness का अनुसरण करता है और उसे
-Node `^22.19.0 || >=24.0.0` चाहिए, जबकि `jevcore` और `jevcore-mcp` को `>=20` चाहिए।
+इन चारों में एक runtime आवश्यकता अलग है: `jevcore-dsh` harness का अनुसरण करता है और उसे
+Node `^22.19.0 || >=24.0.0` चाहिए, जबकि `jevcore`, `jevcore-mcp` और `jevcore-cli` को `>=20` चाहिए।
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/jevcore-flow-v5-dark.svg">
@@ -141,6 +142,10 @@ live provider enable न करें।
 ```sh
 dsh plugin --profile <profile> add jevcore-dsh
 ```
+
+DeepSeek Harness `0.3.0-rc.1` के लिए `jevcore-dsh` 0.4.3 या नया चाहिए। 0.4.1 और उससे पुराने
+संस्करण एक `engines.dsh` रेंज declare करते हैं जो 0.3 लाइन को अस्वीकार करती है, इसलिए
+`dsh plugin add` उस host पर उन्हें अस्वीकार कर देगा।
 
 या किसी checkout से:
 
@@ -452,9 +457,9 @@ pnpm test           # tests only
 कोई test credential या network connection नहीं माँगता, और CI इसे `TYPESAFE_API_KEY` clear करके
 चलाकर लागू करता है।
 
-![jevcore टेस्ट सूट: pnpm test का इलस्ट्रेटिव मॉकअप — चार packages में core 610, CLI 95, DSH 122 और MCP 58 टेस्ट पास](docs/assets/jevcore-demo.gif)
+![jevcore टेस्ट सूट: कैप्चर के समय pnpm test का इलस्ट्रेटिव मॉकअप — चार packages में core 610, CLI 95, DSH 122 और MCP 58 टेस्ट पास](docs/assets/jevcore-demo.gif)
 
-*एनिमेटेड: 2026-11-21 को इस चेकआउट में `pnpm test` का इलस्ट्रेटिव मॉकअप — चार packages, 885 टेस्ट, नेटवर्क नहीं और कोई credential नहीं।*
+*एनिमेटेड: 2026-11-21 को इस चेकआउट में `pnpm test` का इलस्ट्रेटिव मॉकअप — चार packages, कैप्चर के समय 885 टेस्ट, नेटवर्क नहीं और कोई credential नहीं। मौजूदा सूट में 886 टेस्ट हैं (610 core, 123 DSH, 58 MCP, 95 CLI); ऊपर स्थिति देखें।*
 
 **DSH वेब UI का वास्तविक स्क्रीनशॉट** (2026-12-13, DSH 0.3.0-rc.1): jevcore-dsh को अलग `DSH_HOME` में `dsh plugin --profile web add` से इंस्टॉल करके `dsh web` से चलाने के बाद का Plugins → Installed प्लगइन विवरण पृष्ठ — नाम jevcore-dsh, संस्करण बैज v0.4.3, पैकेज id jevcore-dsh, विवरण, सक्रिय करने का टॉगल और कंपोनेंट स्थिति `1 total · 1 running`।
 

@@ -8,7 +8,7 @@
 </div>
 
 # jevcore
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+Last verified: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-13).
 
 [![dshfind](https://dshfind.com/api/badge/PerryLink/jevcore?metric=downloads)](https://dshfind.com/plugins/PerryLink/jevcore?ref=badge)
 
@@ -32,11 +32,9 @@ gives an agent exactly that surface, and nothing more.
 **📖 Ecosystem knowledge base** — measured data, not marketing: [plugin development guide · plugin-selection data · maintenance criteria](https://perrylink.github.io/dsh-plugin-guide/).
 
 <!-- star-cta -->
-## ⭐ 如果它帮到了你
+## ⭐ If it helps
 
-这个插件是 [DSH 插件家族](https://github.com/PerryLink)的一员（99 个，全部 Apache-2.0）。如果你在用，**给个 star** —— 它不会解锁任何功能，但会让下一个人在搜索里更容易找到它。
-
-*English:* part of a 99 plugin family for DeepSeek Harness. If it is useful, **a star helps the next person find it** — nothing is gated behind it.
+This plugin is one of the [DSH plugin family](https://github.com/PerryLink) (99 plugins, all Apache-2.0). If you use it, **a star** unlocks nothing but makes it easier for the next person to find it in search.
 
 ## Four packages, one decision layer
 
@@ -45,13 +43,14 @@ gives an agent exactly that surface, and nothing more.
 | [`jevcore`](packages/core) | The decisions. Imports nothing from DeepSeek Harness or Cordis. | You want Jev in a plain script, a service, or your own harness |
 | [`jevcore-dsh`](packages/dsh) | The DSH plugin: one service, three tools, two opt-in gates | You are running DeepSeek Harness |
 | [`jevcore-mcp`](packages/mcp) | The same three tools over MCP, with a stdio binary | Your host speaks MCP but is not DSH |
+| [`jevcore-cli`](packages/cli) | The `jev` command line: the same decisions from a shell, a script, or a CI job | You want Jev from a terminal |
 
 The adapters are thin on purpose. `packages/dsh` is four files: it declares tool schemas and
 translates hook payloads. Everything decision-shaped — the primitives, the providers, the egress
 contract, the policy, the gates — lives in core, so a new adapter cannot drift from the guarantees
 the others make.
-One runtime requirement differs across the three: `jevcore-dsh` tracks the harness and needs
-Node `^22.19.0 || >=24.0.0`, while `jevcore` and `jevcore-mcp` need `>=20`.
+One runtime requirement differs across the four: `jevcore-dsh` tracks the harness and needs
+Node `^22.19.0 || >=24.0.0`, while `jevcore`, `jevcore-mcp` and `jevcore-cli` need `>=20`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/jevcore-flow-v5-dark.svg">
@@ -137,6 +136,10 @@ not enable the live provider.
 ```sh
 dsh plugin --profile <profile> add jevcore-dsh
 ```
+
+DeepSeek Harness `0.3.0-rc.1` requires `jevcore-dsh` 0.4.3 or newer. Versions 0.4.1 and
+earlier declare an `engines.dsh` range that rejects the 0.3 line, so `dsh plugin add`
+will refuse them on that host.
 
 Or from a checkout:
 
@@ -457,11 +460,11 @@ pnpm test           # tests only
 No test requires a credential or a network connection, and CI enforces that by running with
 `TYPESAFE_API_KEY` cleared.
 
-![jevcore test suite: a real pnpm test run — core 610, CLI 95, DSH 122 and MCP 58 tests pass across four packages](docs/assets/jevcore-demo.gif)
+![jevcore test suite: a real pnpm test run at capture time — core 610, CLI 95, DSH 122 and MCP 58 tests pass across four packages](docs/assets/jevcore-demo.gif)
 
 *Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
-*Animated: the real `pnpm test` run in this checkout on 2026-11-21 — four packages, 885 tests, no network and no credential.*
+*Animated: the real `pnpm test` run in this checkout on 2026-11-21 — four packages, 885 tests at capture time, no network and no credential. The current suite is 886 tests (610 core, 123 DSH, 58 MCP, 95 CLI); see Status above.*
 
 **Real DSH Web UI screenshot** (2026-12-13, DSH 0.3.0-rc.1): the Plugins → Installed detail page after installing jevcore-dsh into an isolated `DSH_HOME` with `dsh plugin --profile web add` and serving it with `dsh web` — the name jevcore-dsh, the v0.4.3 badge, the package id jevcore-dsh, the description, the enable toggle and the Components status `1 total · 1 running`.
 
@@ -587,9 +590,9 @@ This project is part of the DeepSeek Harness plugin family from [PerryLink](http
 TypeSafe, Jev, and System One are trademarks of TypeSafe AI. This project is an independent
 integration and is not affiliated with or endorsed by TypeSafe AI.
 
-<p align="center"><sub>工具链：<a href="https://github.com/PerryLink/dsh-plugin-guide">dsh-plugin-guide</a> · <a href="https://github.com/PerryLink/dsh-standards">dsh-standards</a> · <a href="https://github.com/PerryLink/dsh-plugin-start">dsh-plugin-start</a></sub></p>
+<p align="center"><sub>Toolchain: <a href="https://github.com/PerryLink/dsh-plugin-guide">dsh-plugin-guide</a> · <a href="https://github.com/PerryLink/dsh-standards">dsh-standards</a> · <a href="https://github.com/PerryLink/dsh-plugin-start">dsh-plugin-start</a></sub></p>
 
-## 兼容性
+## Compatibility
 
-- DeepSeek Harness：`dsh-v0.3.0-rc.1`（2026-12-13 验证）
-- Node 与运行时要求：见 `package.json#engines`
+- DeepSeek Harness: `dsh-v0.3.0-rc.1` (verified 2026-12-13)
+- Node and runtime requirements: see `package.json#engines`

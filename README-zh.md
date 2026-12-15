@@ -9,7 +9,7 @@
 
 # jevcore
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-13）。
 
 [![dshfind](https://dshfind.com/api/badge/PerryLink/jevcore?metric=downloads)](https://dshfind.com/plugins/PerryLink/jevcore?ref=badge)
 [![npm](https://img.shields.io/npm/v/jevcore)](https://www.npmjs.com/package/jevcore)
@@ -49,13 +49,14 @@ Jev 不是聊天模型。它回答带类型的问题 —— `noul`（是/否）�
 | [`jevcore`](packages/core) | 决策本身。不从 DeepSeek Harness 或 Cordis 导入任何东西。 | 你想在普通脚本、服务或你自己的 harness 里使用 Jev |
 | [`jevcore-dsh`](packages/dsh) | DSH 插件：一个服务、三个工具、两道需显式启用的闸门 | 你正在运行 DeepSeek Harness |
 | [`jevcore-mcp`](packages/mcp) | 同样这三个工具，经由 MCP 提供，带一个 stdio 二进制 | 你的宿主能说 MCP，但不是 DSH |
+| [`jevcore-cli`](packages/cli) | `jev` 命令行：在 shell、脚本或 CI 任务里使用同一套决策 | 你想在终端里使用 Jev |
 
 适配器刻意做得很薄。`packages/dsh` 只有四个文件：它声明工具 schema，并
 转换 hook 载荷。所有与决策有关的形状 —— 原语、provider、外发
 契约、策略、闸门 —— 都住在 core 里，因此一个新的适配器无法偏离
 其他适配器所给出的保证。
-三者的运行时要求并不相同：`jevcore-dsh` 跟随 harness，需要
-Node `^22.19.0 || >=24.0.0`，而 `jevcore` 与 `jevcore-mcp` 需要 `>=20`。
+四者的运行时要求并不相同：`jevcore-dsh` 跟随 harness，需要
+Node `^22.19.0 || >=24.0.0`，而 `jevcore`、`jevcore-mcp` 与 `jevcore-cli` 需要 `>=20`。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/jevcore-flow-v5-dark.svg">
@@ -141,6 +142,9 @@ Node `^22.19.0 || >=24.0.0`，而 `jevcore` 与 `jevcore-mcp` 需要 `>=20`。
 ```sh
 dsh plugin --profile <profile> add jevcore-dsh
 ```
+
+DeepSeek Harness `0.3.0-rc.1` 需要 `jevcore-dsh` 0.4.3 或更高版本。0.4.1 及更早版本声明的
+`engines.dsh` 范围会拒绝 0.3 系列，因此 `dsh plugin add` 在该宿主上会拒绝它们。
 
 或者从一份 checkout 安装：
 
@@ -458,11 +462,11 @@ pnpm test           # tests only
 没有任何测试需要凭据或网络连接，CI 通过在被清除了
 `TYPESAFE_API_KEY` 的情况下运行来强制这一点。
 
-![jevcore 测试套件：真实运行 pnpm test——四个包分别通过 core 610、CLI 95、DSH 122、MCP 58 个用例](docs/assets/jevcore-demo.gif)
+![jevcore 测试套件：拍摄时真实运行 pnpm test——四个包分别通过 core 610、CLI 95、DSH 122、MCP 58 个用例](docs/assets/jevcore-demo.gif)
 
 *示意渲染（Illustrative mockup）：由真实命令输出渲染的示意帧，不是真实截图。*
 
-*动图是 2026-11-21 在本检出中真实运行的 `pnpm test`：四个包、885 个用例，不联网、不需要凭据。*
+*动图是 2026-11-21 在本检出中真实运行的 `pnpm test`：四个包、拍摄时 885 个用例，不联网、不需要凭据。当前测试套件为 886 个用例（core 610、DSH 123、MCP 58、CLI 95）；见上方现状一节。*
 
 **真实 DSH Web UI 截图**（2026-12-13，DSH 0.3.0-rc.1）：在隔离的 `DSH_HOME` 中用 `dsh plugin --profile web add` 安装 jevcore-dsh、再以 `dsh web` 启动后拍下的 Plugins → Installed 插件详情页 —— 名称 jevcore-dsh、版本徽章 v0.4.3、包 id jevcore-dsh、描述、启用开关，以及真实的组件状态 `1 total · 1 running`。
 

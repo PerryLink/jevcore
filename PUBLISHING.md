@@ -1,9 +1,19 @@
 # Publishing checklist
 
-Status as of the 0.4.1 release:
+Status as of 2026-12-15:
 
-- **0.3.1 is the current `latest`** for `jevcore`, `jevcore-dsh` and
-  `jevcore-mcp`. It is also **known broken for `jev_ask`**: that tool returns the
+- npm `latest` is `jevcore@0.4.2` (2026-10-05), while `jevcore-dsh`,
+  `jevcore-mcp` and `jevcore-cli` are at `0.4.1` (2026-09-20). The repository
+  is at `0.4.11` (tag `v0.4.11`), with package versions `jevcore` 0.4.2,
+  `jevcore-dsh` 0.4.3, `jevcore-mcp` 0.4.2 and `jevcore-cli` 0.4.2. Section 3
+  explains why the root version and the package versions move independently.
+- **The Release workflow's version gate is fixed.** Tags v0.4.6 through v0.4.11
+  failed at `Confirm the tag matches the manifests` because the gate required
+  every package manifest to equal the tag, while the repository's policy has
+  always been that only the root version follows the tag. The gate now compares
+  only the root `package.json` with the tag; the package versions are
+  independent, and the Publish step skips any package version already on npm.
+- **0.3.1 and earlier are known broken for `jev_ask`**: that tool returned the
   core's rendered payload, which carries an `egress` key its declared output
   schema does not allow, and the host rejects an undeclared key on every
   top-level call. `jev_rank` and `jev_check` are unaffected. 0.4.1 fixes it, and
@@ -39,8 +49,9 @@ The 0.1.0 release was published from a laptop, which works but produces no
 provenance attestation. Releases now go through the workflow, and the workflow
 holds no credential at all:
 
-1. On npmjs.com, open each package — `jevcore`, `jevcore-dsh`, `jevcore-mcp` —
-   and under **Settings → Trusted Publisher → GitHub Actions** set:
+1. On npmjs.com, open each package — `jevcore`, `jevcore-dsh`, `jevcore-mcp`,
+   `jevcore-cli` — and under **Settings → Trusted Publisher → GitHub Actions**
+   set:
 
    | Field | Value |
    |---|---|
@@ -49,9 +60,10 @@ holds no credential at all:
    | Workflow filename | `release.yml` |
    | Environment | *(leave empty)* |
 
-2. Bump the version in all four manifests and `pnpm install`, then push a `v*`
+2. Bump the root `package.json` version to the tag's version, bump any package
+   whose contents changed (see section 3), run `pnpm install`, then push a `v*`
    tag. The runner mints an OIDC token, npm exchanges it for publish rights on
-   exactly those three packages, and the release carries a provenance
+   exactly those four packages, and the release carries a provenance
    attestation.
 
 **The workflow filename is matched exactly, extension included.** Renaming
@@ -140,15 +152,16 @@ passed, and the same name was verified free on GitHub and Gitee first.
 
 ## 0. Package names — decided
 
-The three packages publish as a **family of unscoped names**, rooted at `jevcore`:
+The four packages publish as a **family of unscoped names**, rooted at `jevcore`:
 
 | Directory | Package | Role |
 |---|---|---|
 | `packages/core` | `jevcore` | The framework-agnostic decision core |
 | `packages/dsh` | `jevcore-dsh` | The DeepSeek Harness / Cordis plugin |
 | `packages/mcp` | `jevcore-mcp` | The MCP server |
+| `packages/cli` | `jevcore-cli` | The `jev` command-line tool |
 
-Both adapters depend on the root name, so a reader can infer the dependency
+The adapters and the CLI depend on the root name, so a reader can infer the dependency
 direction from the names alone. Nothing but the DSH adapter carries `dsh`.
 
 ### Why not the bare name `dsh-jev`
@@ -161,13 +174,13 @@ theirs targets the same framework and the same model.
 
 ### Why not a `@dsh-jev` scope
 
-That was the earlier plan and it was wrong, for a reason worth recording: two of
-the three packages are **not** DSH-specific. A Claude Desktop user looking for a
-Jev MCP server would find `@dsh-jev/mcp` and reasonably conclude it was not for
-them, and someone writing a plain script would read the same into
-`@dsh-jev/core`. Scoping everything under the framework's name mis-sold two
-thirds of the project. Only the DSH adapter should say `dsh`, and now only it
-does.
+That was the earlier plan and it was wrong, for a reason worth recording: three
+of the four packages are **not** DSH-specific. A Claude Desktop user looking for
+a Jev MCP server would find `@dsh-jev/mcp` and reasonably conclude it was not
+for them, and someone writing a plain script or using the CLI would read the
+same into `@dsh-jev/core` and `@dsh-jev/cli`. Scoping everything under the
+framework's name mis-sold three quarters of the project. Only the DSH adapter
+should say `dsh`, and now only it does.
 
 ### Why `jevcore`
 
@@ -193,13 +206,13 @@ install.
 ### Unscoped names must be claimed individually
 
 npm registers ownership of a **scope** (`@scope/`), not a name prefix. There is
-no such thing as owning `jevcore-*`: `jevcore`, `jevcore-dsh` and `jevcore-mcp` are
-three independent names and each has to be free at publish time. Verify before
-publishing:
+no such thing as owning `jevcore-*`: `jevcore`, `jevcore-dsh`, `jevcore-mcp` and
+`jevcore-cli` are four independent names and each has to be free at publish
+time. Verify before publishing:
 
 ```sh
-for n in jevcore jevcore-dsh jevcore-mcp; do npm view "$n" version 2>&1 | head -1; done
-# 404 for each means all three are still claimable
+for n in jevcore jevcore-dsh jevcore-mcp jevcore-cli; do npm view "$n" version 2>&1 | head -1; done
+# 404 for each means all four are still claimable
 ```
 
 If a name is lost, the fallback is an npm scope you own
@@ -210,10 +223,11 @@ ecosystem does.
 
 ```sh
 pnpm install
-pnpm run check          # typecheck + test + build across all three packages
+pnpm run check          # typecheck + test + build across all four packages
 ```
 
-Expected: 360 tests pass (266 core, 65 dsh, 29 mcp), with no credential set.
+Expected: 886 tests pass (610 core, 123 dsh, 58 mcp, 95 cli), with no credential
+set.
 
 ```sh
 # Parse what this project builds against the vendors' real schemas. Offline.
@@ -288,23 +302,29 @@ node packages/mcp/lib/bin.js 2>&1 | head -1
 
 ## 2. Repository URL — already set
 
-All three manifests point at <https://github.com/PerryLink/jevcore>, which is
+All four manifests point at <https://github.com/PerryLink/jevcore>, which is
 where the repository now lives. Nothing to do unless it moves; if it does, the
-`repository`, `bugs` and `homepage` fields in all three manifests must move with
+`repository`, `bugs` and `homepage` fields in all four manifests must move with
 it, because npm's provenance link and every bug report follow those fields.
 
 ```sh
-grep -rl 'github.com/PerryLink/jevcore' packages/*/package.json   # expect three files
+grep -rl 'github.com/PerryLink/jevcore' packages/*/package.json   # expect four files
 pnpm install                                                     # let the lockfile record it
 ```
 
 ## 3. Version and log
 
-1. Set the same version in all three manifests:
-   `package.json`, `packages/core/package.json`, `packages/dsh/package.json`,
-   `packages/mcp/package.json`.
-2. Move the `CHANGELOG.md` entry from `unreleased` to that version and date it.
-3. `pnpm install` so the lockfile records the workspace versions.
+The **root version follows the release tag** and the **package versions are
+independent**:
+
+1. Set the root `package.json` version to the version of the tag you are about
+   to push.
+2. Bump `packages/<pkg>/package.json` only for the packages whose contents
+   changed since their last published version. Unchanged packages keep their
+   version; the Publish step skips any version already on npm. Package versions
+   need not equal the tag: at v0.4.11 they are 0.4.2 / 0.4.3 / 0.4.2 / 0.4.2.
+3. Move the `CHANGELOG.md` entry from `unreleased` to that version and date it.
+4. `pnpm install` so the lockfile records the workspace versions.
 
 ## 4. Inspect the tarballs before publishing
 
@@ -312,12 +332,13 @@ pnpm install                                                     # let the lockf
 pnpm --filter jevcore pack --dry-run
 pnpm --filter jevcore-dsh pack --dry-run
 pnpm --filter jevcore-mcp pack --dry-run
+pnpm --filter jevcore-cli pack --dry-run
 ```
 
 Check for each: `lib/` is present, `README.md` and `LICENSE` are included, and
 no source maps, test files, or `node_modules` content leaked in. The DSH tarball
 must also contain `cordis.patch.yml` — without it the plugin installs and does
-nothing.
+nothing. The CLI tarball must contain `lib/bin.js`, which the `jev` binary runs.
 
 ## 5. Publish — a tag push, not a laptop
 
@@ -325,9 +346,9 @@ nothing.
 release. Do not push a `v0.1.0` tag: the workflow would try to publish versions
 that already exist and npm would refuse them.
 
-For the next release: bump the version in all four manifests, move the
-`CHANGELOG.md` entry off `unreleased`, `pnpm install` so the lockfile records it,
-then push the matching tag:
+For the next release: bump the root version to the tag version, bump only the
+packages that changed, move the `CHANGELOG.md` entry off `unreleased`,
+`pnpm install` so the lockfile records it, then push the matching tag:
 
 ```sh
 git tag -a v0.2.3 -m "0.2.3"
@@ -336,11 +357,12 @@ gh run watch                    # follow the Release run
 ```
 
 The `Release` workflow (`.github/workflows/release.yml`) triggers on a `v*` tag.
-It verifies that every manifest agrees with the tag, re-runs the full check, then
-publishes the three packages **in dependency order** with provenance. Order
-matters twice over: both adapters depend on `jevcore`, and pnpm rewrites that
-`workspace:*` dependency into the released version number, so publishing an
-adapter before the core would point it at a version that does not exist yet.
+It verifies that the root manifest agrees with the tag, re-runs the full check,
+then publishes the packages **in dependency order** with provenance, skipping
+any version already on npm. Order matters twice over: the DSH and MCP adapters
+and the CLI depend on `jevcore`, and pnpm rewrites that `workspace:*` dependency
+into the released version number, so publishing a dependent before the core
+would point it at a version that does not exist yet.
 
 Authentication is the trusted publisher configured at the top of this file. There
 is no secret to be missing, so the failure mode that secret had — a tag that
@@ -360,7 +382,7 @@ reading the publish output:
 
 ```sh
 mkdir /tmp/verify && cd /tmp/verify && npm init -y
-npm install jevcore jevcore-dsh jevcore-mcp
+npm install jevcore jevcore-dsh jevcore-mcp jevcore-cli
 node -e "import('jevcore').then(m => console.log(Object.keys(m).length, 'exports'))"
 ```
 
@@ -382,7 +404,7 @@ Do not trust the publish output; install what you actually shipped.
 
 ```sh
 mkdir /tmp/verify && cd /tmp/verify && npm init -y
-npm install jevcore jevcore-dsh jevcore-mcp
+npm install jevcore jevcore-dsh jevcore-mcp jevcore-cli
 node -e "const c = require('jevcore'); console.log(Object.keys(c).length, 'core exports')"
 ```
 

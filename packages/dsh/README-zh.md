@@ -11,20 +11,21 @@ Jev 不是聊天模型。它回答带类型的问题 —— `noul`（是/否）�
 
 ---
 
-## 三个包，一个决策层
+## 四个包，一个决策层
 
 | 包 | 它是什么 | 何时使用它 |
 |---|---|---|
 | [`jevcore`](packages/core) | 决策本身。不从 DeepSeek Harness 或 Cordis 导入任何东西。 | 你想在普通脚本、服务或你自己的 harness 里使用 Jev |
 | [`jevcore-dsh`](packages/dsh) | DSH 插件：一个服务、三个工具、两道需显式启用的闸门 | 你正在运行 DeepSeek Harness |
 | [`jevcore-mcp`](packages/mcp) | 同样这三个工具，经由 MCP 提供，带一个 stdio 二进制 | 你的宿主能说 MCP，但不是 DSH |
+| [`jevcore-cli`](packages/cli) | `jev` 命令行：在 shell、脚本或 CI 任务里使用同一套决策 | 你想在终端里使用 Jev |
 
 适配器刻意做得很薄。`packages/dsh` 只有四个文件：它声明工具 schema，并
 转换 hook 载荷。所有与决策有关的形状 —— 原语、provider、外发
 契约、策略、闸门 —— 都住在 core 里，因此一个新的适配器无法偏离
 其他适配器所给出的保证。
-三者的运行时要求并不相同：`jevcore-dsh` 跟随 harness，需要
-Node `^22.19.0 || >=24.0.0`，而 `jevcore` 与 `jevcore-mcp` 需要 `>=20`。
+四者的运行时要求并不相同：`jevcore-dsh` 跟随 harness，需要
+Node `^22.19.0 || >=24.0.0`，而 `jevcore`、`jevcore-mcp` 与 `jevcore-cli` 需要 `>=20`。
 
 ---
 
@@ -333,7 +334,7 @@ skill 被跳过的警告。
 对已核实与未核实内容的诚实交代。
 
 **已核实**
-- 三个包共 410 个测试通过（core 314、DSH 66、MCP 30），没有网络访问，也没有
+- 四个包共 886 个测试通过（core 610、DSH 123、MCP 58、CLI 95），没有网络访问，也没有
   `TYPESAFE_API_KEY`。CI 会清除该变量，并期望测试套件照样通过。
 - **OpenRouter 路由已针对真实 API 核实。** `pnpm --filter jevcore run
   probe:live` 和 `pnpm --filter jevcore-mcp run smoke:live` 都针对真实的 System One

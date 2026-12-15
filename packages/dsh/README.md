@@ -11,20 +11,21 @@ gives an agent exactly that surface, and nothing more.
 
 ---
 
-## Three packages, one decision layer
+## Four packages, one decision layer
 
 | Package | What it is | Use it when |
 |---|---|---|
 | [`jevcore`](packages/core) | The decisions. Imports nothing from DeepSeek Harness or Cordis. | You want Jev in a plain script, a service, or your own harness |
 | [`jevcore-dsh`](packages/dsh) | The DSH plugin: one service, three tools, two opt-in gates | You are running DeepSeek Harness |
 | [`jevcore-mcp`](packages/mcp) | The same three tools over MCP, with a stdio binary | Your host speaks MCP but is not DSH |
+| [`jevcore-cli`](packages/cli) | The `jev` command line: the same decisions from a shell, a script, or a CI job | You want Jev from a terminal |
 
 The adapters are thin on purpose. `packages/dsh` is four files: it declares tool schemas and
 translates hook payloads. Everything decision-shaped — the primitives, the providers, the egress
 contract, the policy, the gates — lives in core, so a new adapter cannot drift from the guarantees
 the others make.
-One runtime requirement differs across the three: `jevcore-dsh` tracks the harness and needs
-Node `^22.19.0 || >=24.0.0`, while `jevcore` and `jevcore-mcp` need `>=20`.
+One runtime requirement differs across the four: `jevcore-dsh` tracks the harness and needs
+Node `^22.19.0 || >=24.0.0`, while `jevcore`, `jevcore-mcp` and `jevcore-cli` need `>=20`.
 
 ---
 
@@ -336,7 +337,7 @@ that could be mistaken for a real judgment would be worse than no mock at all.
 Honest accounting of what has and has not been verified.
 
 **Verified**
-- 410 tests pass across three packages (314 core, 66 DSH, 30 MCP), with no network access and no
+- 886 tests pass across four packages (610 core, 123 DSH, 58 MCP, 95 CLI), with no network access and no
   `TYPESAFE_API_KEY`. CI clears the variable and expects the suite to pass anyway.
 - **The OpenRouter route is verified against the real API.** `pnpm --filter jevcore run
   probe:live` and `pnpm --filter jevcore-mcp run smoke:live` both answered against real System One

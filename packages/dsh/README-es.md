@@ -11,20 +11,22 @@ un agente exactamente esa superficie, y nada más.
 
 ---
 
-## Tres paquetes, una capa de decisión
+## Cuatro paquetes, una capa de decisión
 
 | Paquete | Qué es | Úsalo cuando |
 |---|---|---|
 | [`jevcore`](packages/core) | Las decisiones. No importa nada de DeepSeek Harness ni de Cordis. | Quieres Jev en un script corriente, un servicio o tu propio harness |
 | [`jevcore-dsh`](packages/dsh) | El plugin de DSH: un servicio, tres herramientas, dos gates opt-in | Estás ejecutando DeepSeek Harness |
 | [`jevcore-mcp`](packages/mcp) | Las mismas tres herramientas sobre MCP, con un binario stdio | Tu host habla MCP pero no es DSH |
+| [`jevcore-cli`](packages/cli) | La línea de comandos `jev`: las mismas decisiones desde una shell, un script o un trabajo de CI | Quieres Jev desde una terminal |
 
 Los adaptadores son finos a propósito. `packages/dsh` son cuatro archivos: declara esquemas de
 herramientas y traduce payloads de hooks. Todo lo que tiene forma de decisión — las primitivas, los
 proveedores, el contrato de egreso, la política, los gates — vive en core, así que un adaptador nuevo no
 puede desviarse de las garantías que ofrecen los demás.
-Un requisito de ejecución difiere entre los tres: `jevcore-dsh` sigue al harness y
-necesita Node `^22.19.0 || >=24.0.0`, mientras que `jevcore` y `jevcore-mcp` necesitan `>=20`.
+Un requisito de ejecución difiere entre los cuatro: `jevcore-dsh` sigue al harness y
+necesita Node `^22.19.0 || >=24.0.0`, mientras que `jevcore`, `jevcore-mcp` y `jevcore-cli`
+necesitan `>=20`.
 
 ---
 
@@ -336,7 +338,7 @@ en el resultado. Un mock que pudiera confundirse con un juicio real sería peor 
 Un recuento honesto de lo que se ha verificado y lo que no.
 
 **Verificado**
-- Pasan 410 pruebas en tres paquetes (314 core, 66 DSH, 30 MCP), sin acceso a la red y sin
+- Pasan 886 pruebas en cuatro paquetes (610 core, 123 DSH, 58 MCP, 95 CLI), sin acceso a la red y sin
   `TYPESAFE_API_KEY`. CI borra la variable y espera que la suite pase igualmente.
 - **La ruta de OpenRouter está verificada contra la API real.** `pnpm --filter jevcore run
   probe:live` y `pnpm --filter jevcore-mcp run smoke:live` respondieron ambos contra modelos System One

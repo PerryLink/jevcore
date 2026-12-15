@@ -95,23 +95,33 @@ jobs:
       - name: Install
         run: pnpm install --no-frozen-lockfile
 
-      - name: Confirm the tag matches the manifests
+      # VERSION POLICY: the root `package.json` version names the release and must
+      # equal the tag, while each workspace package carries an independent version
+      # that moves only when that package changes. The tag records "this commit was
+      # released as 0.4.11"; the package versions record what each published
+      # package contains. On v0.4.11 the root is 0.4.11 while the four packages are
+      # 0.4.2/0.4.3/0.4.2/0.4.2, so requiring every manifest to equal the tag
+      # rejected every Release from v0.4.6 through v0.4.11.
+      #
+      # The Publish step below skips any package version that is already on npm, so
+      # a release whose packages did not change still succeeds (nothing to publish)
+      # and a release that changed one package publishes exactly that package.
+      - name: Confirm the tag matches the root manifest
         if: github.event_name == 'push'
         run: |
           node -e "
             const tag = process.env.GITHUB_REF_NAME.replace(/^v/, '');
             const { readFileSync } = require('node:fs');
-            const names = ['package.json', 'packages/core/package.json', 'packages/dsh/package.json', 'packages/mcp/package.json', 'packages/cli/package.json'];
-            let failed = false;
-            for (const file of names) {
-              const version = JSON.parse(readFileSync(file, 'utf8')).version;
-              if (version !== tag) {
-                console.error(file + ': version ' + version + ' does not match tag ' + process.env.GITHUB_REF_NAME);
-                failed = true;
-              }
+            const root = JSON.parse(readFileSync('package.json', 'utf8'));
+            if (root.version !== tag) {
+              console.error('package.json: version ' + root.version + ' does not match tag ' + process.env.GITHUB_REF_NAME);
+              process.exit(1);
             }
-            if (failed) process.exit(1);
-            console.log('every manifest is at ' + tag);
+            console.log('root package.json is at ' + tag);
+            for (const dir of ['core', 'dsh', 'mcp', 'cli']) {
+              const pkg = JSON.parse(readFileSync('packages/' + dir + '/package.json', 'utf8'));
+              console.log(pkg.name + ' is at ' + pkg.version + ' (Publish skips it if that version is already on npm)');
+            }
           "
 
       - name: Verify before publishing

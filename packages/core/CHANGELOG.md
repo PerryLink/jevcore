@@ -2,6 +2,22 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- `Release` workflow: the tag check now compares only the root `package.json`
+  version with the tag. The four package manifests keep independent versions,
+  and the Publish step skips versions already on npm; requiring all five
+  manifests to equal the tag is what made every Release from v0.4.6 through
+  v0.4.11 fail.
+- English README: translated the remaining Chinese verification line, toolchain
+  footer and compatibility section, and documented that DeepSeek Harness
+  `0.3.0-rc.1` requires `jevcore-dsh` 0.4.3 or newer.
+- Docs: listed `jevcore-cli` wherever the package set is enumerated (root and
+  DSH READMEs, PUBLISHING.md), corrected the test counts to the current 886,
+  and marked the test-run animation's 885/122 counts as capture-time values.
+  README verification dates now agree on 2026-12-13; PUBLISHING.md's status
+  and expected test counts are current.
+
 ## [0.4.11] - 2026-12-13
 
 ### Changed

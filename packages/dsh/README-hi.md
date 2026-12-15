@@ -11,20 +11,21 @@ calibrated probabilities लौटाता है। यह prose नहीं 
 
 ---
 
-## तीन packages, एक निर्णय-परत
+## चार packages, एक निर्णय-परत
 
 | Package | यह क्या है | इसे कब इस्तेमाल करें |
 |---|---|---|
 | [`jevcore`](packages/core) | निर्णय। DeepSeek Harness या Cordis से कुछ भी import नहीं करता। | आप Jev को किसी सादे script, service, या अपने harness में चाहते हैं |
 | [`jevcore-dsh`](packages/dsh) | DSH plugin: एक service, तीन tools, दो opt-in gates | आप DeepSeek Harness चला रहे हैं |
 | [`jevcore-mcp`](packages/mcp) | वही तीन tools MCP पर, एक stdio binary के साथ | आपका host MCP बोलता है पर DSH नहीं है |
+| [`jevcore-cli`](packages/cli) | `jev` command line: shell, script या CI job से वही decisions | आप Jev को terminal से चाहते हैं |
 
 Adapters जानबूझकर पतले हैं। `packages/dsh` में चार files हैं: यह tool schemas घोषित करता है और
 hook payloads का अनुवाद करता है। निर्णय जैसा हर कुछ — primitives, providers, egress
 contract, policy, gates — core में रहता है, इसलिए कोई नया adapter उन गारंटियों से
 भटक नहीं सकता जो बाकी देते हैं।
-इन तीनों में एक runtime आवश्यकता अलग है: `jevcore-dsh` harness का अनुसरण करता है और उसे
-Node `^22.19.0 || >=24.0.0` चाहिए, जबकि `jevcore` और `jevcore-mcp` को `>=20` चाहिए।
+इन चारों में एक runtime आवश्यकता अलग है: `jevcore-dsh` harness का अनुसरण करता है और उसे
+Node `^22.19.0 || >=24.0.0` चाहिए, जबकि `jevcore`, `jevcore-mcp` और `jevcore-cli` को `>=20` चाहिए।
 
 ---
 
@@ -331,7 +332,7 @@ values assert कर सकते हैं और कोई socket नहीं
 क्या सत्यापित हुआ है और क्या नहीं, इसका ईमानदार हिसाब।
 
 **Verified**
-- तीन packages में 410 tests पास होते हैं (314 core, 66 DSH, 30 MCP), बिना network access और बिना
+- चार packages में 886 tests पास होते हैं (610 core, 123 DSH, 58 MCP, 95 CLI), बिना network access और बिना
   `TYPESAFE_API_KEY`। CI उस variable को clear करता है और फिर भी suite के पास होने की अपेक्षा करता है।
 - **OpenRouter route असली API के सामने सत्यापित है।** `pnpm --filter jevcore run
   probe:live` and `pnpm --filter jevcore-mcp run smoke:live` दोनों ने असली System One
