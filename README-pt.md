@@ -9,7 +9,7 @@
 
 # jevcore
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-13).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [![dshfind](https://dshfind.com/api/badge/PerryLink/jevcore?metric=downloads)](https://dshfind.com/plugins/PerryLink/jevcore?ref=badge)
 [![npm](https://img.shields.io/npm/v/jevcore)](https://www.npmjs.com/package/jevcore)
@@ -603,5 +603,5 @@ independente e não é afiliado à TypeSafe AI nem endossado por ela.
 
 ## Compatibilidade
 
-- DeepSeek Harness: `dsh-v0.3.0-rc.1` (verificado em 2026-12-13)
+- DeepSeek Harness: `dsh-v0.3.0-rc.4` (verificado em 2026-12-18)
 - Requisitos de Node e runtime: ver `package.json#engines`

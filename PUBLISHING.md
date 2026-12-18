@@ -1,11 +1,11 @@
 # Publishing checklist
 
-Status as of 2026-12-15:
+Status as of 2026-12-18:
 
 - npm `latest` is `jevcore@0.4.2` (2026-10-05), while `jevcore-dsh`,
   `jevcore-mcp` and `jevcore-cli` are at `0.4.1` (2026-09-20). The repository
-  is at `0.4.11` (tag `v0.4.11`), with package versions `jevcore` 0.4.2,
-  `jevcore-dsh` 0.4.3, `jevcore-mcp` 0.4.2 and `jevcore-cli` 0.4.2. Section 3
+  is at `0.4.12` (tag `v0.4.12`), with package versions `jevcore` 0.4.2,
+  `jevcore-dsh` 0.4.4, `jevcore-mcp` 0.4.2 and `jevcore-cli` 0.4.2. Section 3
   explains why the root version and the package versions move independently.
 - **The Release workflow's version gate is fixed.** Tags v0.4.6 through v0.4.11
   failed at `Confirm the tag matches the manifests` because the gate required

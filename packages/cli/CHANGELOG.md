@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.4.12] - 2026-12-18
+
+### Changed
+
+- Compatibility: verify against DeepSeek Harness 0.3.0-rc.4 and refresh the five-language README verification stamps and compatibility row. `jevcore-dsh` moves to 0.4.4: its `@deepseek-ai/dsh-tools` peer appends `|| >=0.3.0-0 <0.4.0-0`, and its dev dependencies move to `@deepseek-ai/dsh-tools` 0.3.0-rc.4 and Cordis 4.2.1. The root workspace moves to 0.4.12; `jevcore`, `jevcore-mcp` and `jevcore-cli` stay at 0.4.2.
+- Docs: `PUBLISHING.md` status and this release entry reflect the new root and package versions.
+
 ### Fixed
 
 - `Release` workflow: the tag check now compares only the root `package.json`

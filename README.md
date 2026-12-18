@@ -8,7 +8,7 @@
 </div>
 
 # jevcore
-Last verified: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-13).
+Last verified: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [![dshfind](https://dshfind.com/api/badge/PerryLink/jevcore?metric=downloads)](https://dshfind.com/plugins/PerryLink/jevcore?ref=badge)
 
@@ -594,5 +594,5 @@ integration and is not affiliated with or endorsed by TypeSafe AI.
 
 ## Compatibility
 
-- DeepSeek Harness: `dsh-v0.3.0-rc.1` (verified 2026-12-13)
+- DeepSeek Harness: `dsh-v0.3.0-rc.4` (verified 2026-12-18)
 - Node and runtime requirements: see `package.json#engines`
