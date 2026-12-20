@@ -58,7 +58,7 @@ jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Check what triggered this run
         run: |
@@ -66,7 +66,7 @@ jobs:
           echo "ref        = ${{ github.ref }}"
           echo "ref_name   = ${{ github.ref_name }}"
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           # No `registry-url` here — see the note at the top of this file. It
           # would write an `_authToken` line into `.npmrc` and silently downgrade
@@ -360,6 +360,6 @@ jobs:
         # v0.4.2 tag, failed at the publish step and correctly produced no
         # Release). So a Release appears exactly when a version actually shipped.
         if: github.event_name == 'push'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
           generate_release_notes: true
